@@ -11,6 +11,7 @@ const env = require('./config/env');
 const requestLogger = require('./middlewares/requestLogger');
 const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 const authRoutes = require('./routes/authRoutes');
+const quadraRoutes = require('./routes/quadraRoutes');
 
 const app = express();
 
@@ -47,7 +48,7 @@ app.get('/api/health', (_req, res) => {
 
 // Rotas de recursos da API
 app.use('/api/auth', authRoutes);
-// Na Etapa 4 entrará aqui: app.use('/api/quadras', quadraRoutes);
+app.use('/api/quadras', quadraRoutes);
 // Na Etapa 5 entrará aqui: app.use('/api/reservas', reservaRoutes);
 
 // Qualquer rota /api/* não mapeada cai no 404 padronizado.
