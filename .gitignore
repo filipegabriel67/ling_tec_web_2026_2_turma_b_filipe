@@ -1,0 +1,17 @@
+# Dependências não devem ser versionadas (recriadas via npm install)
+node_modules/
+
+# Segredos e configurações locais ficam fora do repositório
+.env
+
+# Arquivo local do banco SQLite e arquivos temporários de journal/WAL
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Logs e arquivos de sistema
+*.log
+.DS_Store
