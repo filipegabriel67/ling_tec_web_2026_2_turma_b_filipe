@@ -5,7 +5,7 @@ node_modules/
 .env
 
 # Arquivo local do banco SQLite e arquivos temporários de journal/WAL
-data/
+/data/
 *.db
 *.sqlite
 *.sqlite3
