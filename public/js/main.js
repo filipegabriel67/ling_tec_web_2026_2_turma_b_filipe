@@ -1,10 +1,12 @@
 /**
- * Orquestra os módulos do front-end (autenticação e grade de horários).
+ * Orquestra os módulos do front-end (autenticação, grade, reservas e painel administrativo).
  * Camada: Front-end (Inicialização).
  */
 
 import { inicializarAuth } from './auth.js';
 import { inicializarAgenda } from './agenda.js';
+import { inicializarReservas } from './reservas.js';
+import { inicializarAdmin } from './admin.js';
 import { mostrarAlertaGlobal } from './dom.js';
 
 let usuarioAtual = null;
@@ -17,17 +19,30 @@ const agenda = inicializarAgenda({
       return;
     }
 
-    // Na Etapa 7 conectaremos este clique diretamente ao formulário de criação de reserva.
-    mostrarAlertaGlobal(
-      'sucesso',
-      `Horário selecionado: ${slot.quadraNome} em ${slot.data} às ${slot.horario}.`
-    );
+    reservas.prepararNovaReserva(slot);
+  }
+});
+
+const admin = inicializarAdmin({
+  aoAlterarQuadras: () => {
+    agenda.recarregar();
+  }
+});
+
+const reservas = inicializarReservas({
+  aoAlterarReservas: () => {
+    agenda.recarregar();
+    admin.recarregar();
   }
 });
 
 inicializarAuth({
-  aoMudarSessao: (usuario) => {
+  aoMudarSessao: async (usuario) => {
     usuarioAtual = usuario;
-    agenda.recarregar();
+    await Promise.all([
+      agenda.recarregar(),
+      reservas.atualizarUsuario(usuario),
+      admin.atualizarUsuario(usuario)
+    ]);
   }
 });
