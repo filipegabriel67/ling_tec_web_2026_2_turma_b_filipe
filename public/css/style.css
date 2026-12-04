@@ -1,0 +1,405 @@
+/**
+ * Folha de estilos da interface web Arena Beach Tennis.
+ * Camada: Front-end (Apresentação / CSS).
+ */
+
+:root {
+  --cor-areia: #f7f3ea;
+  --cor-superficie: #ffffff;
+  --cor-oceano: #0f6e8c;
+  --cor-oceano-escuro: #0b5269;
+  --cor-sol: #e67e22;
+  --cor-texto: #1f2933;
+  --cor-texto-suave: #52606d;
+  --cor-borda: #d9e2ec;
+  --cor-sucesso: #157f3c;
+  --cor-sucesso-fundo: #e6f6ec;
+  --cor-erro: #b42318;
+  --cor-erro-fundo: #fef3f2;
+  --cor-ocupado: #7b8794;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--cor-areia);
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.topbar {
+  background: linear-gradient(135deg, var(--cor-oceano), var(--cor-oceano-escuro));
+  color: #ffffff;
+  padding: 1.25rem 0;
+  margin-bottom: 1.5rem;
+}
+
+.topbar-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.subtitulo {
+  margin: 0.25rem 0 0;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.barra-usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.badge-usuario {
+  background-color: rgba(255, 255, 255, 0.18);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.layout-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.oculto {
+  display: none !important;
+}
+
+.alerta {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.alerta-sucesso {
+  background-color: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+  border-color: #a6e3bd;
+}
+
+.alerta-erro {
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  border-color: #fecdca;
+}
+
+.secao-auth {
+  max-width: 480px;
+  width: 100%;
+}
+
+.tabs-auth {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid var(--cor-borda);
+  background: #f8fafc;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tab-btn.ativa {
+  background: var(--cor-oceano);
+  color: #ffffff;
+  border-color: var(--cor-oceano);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.formulario h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.formulario label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.btn {
+  padding: 0.55rem 0.95rem;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  background-color: var(--cor-oceano);
+  color: #ffffff;
+}
+
+.btn-primario:hover:not(:disabled) {
+  background-color: var(--cor-oceano-escuro);
+}
+
+.btn-secundario {
+  background-color: #e4ebf1;
+  color: var(--cor-texto);
+}
+
+.btn-perigo {
+  background-color: var(--cor-erro);
+  color: #ffffff;
+}
+
+.cabecalho-secao {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.cabecalho-secao h2 {
+  margin: 0;
+}
+
+.texto-apoio {
+  margin: 0.2rem 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.filtro-data {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.resumo-pills {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.pill {
+  background: #f0f4f8;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.estado-container {
+  margin: 0.5rem 0;
+}
+
+.estado-box {
+  padding: 1.25rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px dashed var(--cor-borda);
+  color: var(--cor-texto-suave);
+}
+
+.estado-erro {
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro);
+  border-style: solid;
+  border-color: #fecdca;
+}
+
+.grid-quadras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+.card-quadra {
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fcfcfd;
+}
+
+.card-quadra h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.piso-quadra {
+  margin: 0.2rem 0 0.85rem;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.lista-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.slot-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.slot-livre {
+  background-color: var(--cor-sucesso-fundo);
+  border-color: #a6e3bd;
+  color: var(--cor-sucesso);
+  cursor: pointer;
+}
+
+.slot-livre:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.slot-ocupado {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: var(--cor-ocupado);
+  cursor: not-allowed;
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+th {
+  background-color: #f8fafc;
+  font-weight: 700;
+}
+
+.acoes-linha {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.painel-acao {
+  background-color: #f8fafc;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.painel-acao h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.linha-botoes {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.badge-status {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-ativa {
+  background-color: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+}
+
+.badge-cancelada {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.divisor-secao {
+  border: none;
+  border-top: 1px solid var(--cor-borda);
+  margin: 1.25rem 0;
+}
+
+.grid-form-admin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}

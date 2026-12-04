@@ -1,0 +1,90 @@
+<!--
+  Estrutura principal da aplicação web Arena Beach Tennis (servida pelo Express).
+  Camada: Front-end (Apresentação / HTML).
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena Beach Tennis — Agendamento de Quadras</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-conteudo">
+      <div>
+        <h1>Arena Beach Tennis</h1>
+        <p class="subtitulo">3 quadras oficiais • Funcionamento diário das 17h às 22h</p>
+      </div>
+      <div id="barra-usuario" class="barra-usuario oculto">
+        <span id="usuario-logado-texto" class="badge-usuario"></span>
+        <button id="btn-sair" type="button" class="btn btn-secundario">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout-principal">
+    <!-- Banner global de feedback (mensagens de sucesso ou erro de ações) -->
+    <div id="alerta-global" class="alerta oculto" role="alert"></div>
+
+    <!-- Seção de Autenticação (Login / Cadastro) -->
+    <section id="secao-auth" class="card secao-auth">
+      <div class="tabs-auth">
+        <button id="tab-login" type="button" class="tab-btn ativa">Entrar</button>
+        <button id="tab-cadastro" type="button" class="tab-btn">Criar conta</button>
+      </div>
+
+      <form id="form-login" class="formulario">
+        <h2>Acessar sua conta</h2>
+        <label for="login-email">E-mail</label>
+        <input id="login-email" type="email" required maxlength="120" placeholder="seu@email.com" />
+
+        <label for="login-senha">Senha</label>
+        <input id="login-senha" type="password" required maxlength="100" placeholder="••••••" />
+
+        <button id="btn-login-submit" type="submit" class="btn btn-primario">Entrar</button>
+      </form>
+
+      <form id="form-cadastro" class="formulario oculto">
+        <h2>Novo jogador</h2>
+        <label for="cad-nome">Nome completo</label>
+        <input id="cad-nome" type="text" required minlength="2" maxlength="80" placeholder="Seu nome" />
+
+        <label for="cad-email">E-mail</label>
+        <input id="cad-email" type="email" required maxlength="120" placeholder="seu@email.com" />
+
+        <label for="cad-senha">Senha (mínimo 6 caracteres)</label>
+        <input id="cad-senha" type="password" required minlength="6" maxlength="100" placeholder="••••••" />
+
+        <button id="btn-cadastro-submit" type="submit" class="btn btn-primario">Cadastrar</button>
+      </form>
+    </section>
+
+    <!-- Seção Principal: Consulta de Horários das 3 Quadras -->
+    <section id="secao-agenda" class="card">
+      <div class="cabecalho-secao">
+        <div>
+          <h2>Disponibilidade das Quadras</h2>
+          <p class="texto-apoio">Escolha a data para consultar os horários de 17h às 22h.</p>
+        </div>
+        <div class="filtro-data">
+          <label for="agenda-data">Data</label>
+          <input id="agenda-data" type="date" />
+          <button id="btn-atualizar-agenda" type="button" class="btn btn-secundario">Atualizar</button>
+        </div>
+      </div>
+
+      <div id="agenda-resumo" class="resumo-pills oculto"></div>
+      <div id="agenda-estado" class="estado-container"></div>
+      <div id="agenda-quadras" class="grid-quadras"></div>
+    </section>
+
+    <!-- Seções reservadas para a Etapa 7 (Minhas Reservas e Painel Admin) -->
+    <section id="secao-minhas-reservas" class="card oculto"></section>
+    <section id="secao-admin" class="card oculto"></section>
+  </main>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
